@@ -1,0 +1,274 @@
+{
+  "status": "complete",
+  "seed": 42,
+  "validation_protocol": {
+    "split": "val",
+    "batch": 32,
+    "device": 0,
+    "workers": 8,
+    "quantize": 16,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "rect": true,
+    "augment": false,
+    "plots": false,
+    "save": false,
+    "save_txt": false,
+    "save_json": false,
+    "cache": false,
+    "verbose": false
+  },
+  "training": [
+    {
+      "action": "trained_new_trial",
+      "run": "/root/autodl-tmp/night_project/runs/resolution960_s42_v1/raw",
+      "status": "complete",
+      "kind": "raw",
+      "probe": false,
+      "epochs": 100,
+      "train_imgsz": 960,
+      "seed": 42,
+      "batch": 32,
+      "overall_best_csv_epoch": 34,
+      "overall_best_csv_ap95": 0.27116,
+      "training_csv_seconds": 1495.95,
+      "process_training_seconds": 1507.883461613208,
+      "checkpoint_sha256": {
+        "weights/best.pt": "47019871002677f3388b124fa19b2597dfedcf987ede596be00c9dc86a40d4e8",
+        "weights/last.pt": "5dd0efc22a9e3ea1fc95b943b258ada305bead1142a705cf5cfb491ac1e866c2"
+      },
+      "test_evaluated": false
+    },
+    {
+      "action": "trained_new_trial",
+      "run": "/root/autodl-tmp/night_project/runs/resolution960_s42_v1/frozen",
+      "status": "complete",
+      "kind": "frozen",
+      "probe": false,
+      "epochs": 100,
+      "train_imgsz": 960,
+      "seed": 42,
+      "batch": 32,
+      "overall_best_csv_epoch": 40,
+      "overall_best_csv_ap95": 0.27242,
+      "training_csv_seconds": 2599.58,
+      "process_training_seconds": 2612.497701626271,
+      "checkpoint_sha256": {
+        "weights/best.pt": "b863b5b3db6bca03322d44fb7371388f271c8c3ca3e8477e6b306ac8746eb0fe",
+        "weights/last.pt": "de6c41c8093b7adb542d557cef1e71caa455b04ff9ad179727f3d51526d471e5"
+      },
+      "test_evaluated": false
+    },
+    {
+      "action": "trained_new_trial",
+      "run": "/root/autodl-tmp/night_project/runs/resolution960_s42_v1/staged",
+      "status": "complete",
+      "kind": "staged",
+      "probe": false,
+      "epochs": 100,
+      "train_imgsz": 960,
+      "seed": 42,
+      "batch": 32,
+      "overall_best_csv_epoch": 40,
+      "overall_best_csv_ap95": 0.27186,
+      "training_csv_seconds": 4230.0,
+      "process_training_seconds": 4242.5230460725725,
+      "checkpoint_sha256": {
+        "weights/best.pt": "193ce24a88e99e2144e28f8160bdfcc5e3456903823fac8459f7cb21691bbe41",
+        "weights/last.pt": "daf3660512ef06ba38088c4c28dd8c948b845e8237f0c113f15668ac0ddd4112",
+        "weights/best_joint.pt": "37e9687052dcb84075688d9312b885fae4058249025b3d9a501b7cf95fc0b293"
+      },
+      "test_evaluated": false,
+      "overall_best_from_joint_stage": true,
+      "joint_selection": {
+        "epoch": 40,
+        "val_ap95": 0.27186,
+        "selection": "highest original-full-val AP50-95 among joint-stage epochs only"
+      }
+    }
+  ],
+  "validation": [
+    {
+      "model": "raw",
+      "imgsz": 960,
+      "metrics": {
+        "metrics/precision(B)": 0.7185772039132527,
+        "metrics/recall(B)": 0.4564324687381683,
+        "metrics/mAP50(B)": 0.5555380400653764,
+        "metrics/mAP50-95(B)": 0.27215547148458463,
+        "fitness": 0.27215547148458463
+      },
+      "ap_by_iou": {
+        "0.50": 0.5555380400653764,
+        "0.55": 0.5191954464712448,
+        "0.60": 0.4736831583819099,
+        "0.65": 0.41708507613636936,
+        "0.70": 0.33545696841383277,
+        "0.75": 0.2351313467897166,
+        "0.80": 0.12670266104772296,
+        "0.85": 0.04491733832853757,
+        "0.90": 0.012844679211135595,
+        "0.95": 0.001
+      },
+      "elapsed_seconds": 4.467422228306532,
+      "framework_speed_ms": {
+        "preprocess": 0.5731243975460529,
+        "inference": 0.47764407098293304,
+        "loss": 0.0002247728407382965,
+        "postprocess": 0.35136260464787483
+      },
+      "peak_cuda_allocated_gib": 0.44916534423828125,
+      "actual_network_shapes": [
+        [
+          576,
+          992
+        ]
+      ],
+      "role": "main_overall_best",
+      "weights": "/root/autodl-tmp/night_project/runs/resolution960_s42_v1/raw/weights/best.pt",
+      "weights_sha256": "47019871002677f3388b124fa19b2597dfedcf987ede596be00c9dc86a40d4e8",
+      "train_imgsz": 960,
+      "seed": 42
+    },
+    {
+      "model": "frozen",
+      "imgsz": 960,
+      "metrics": {
+        "metrics/precision(B)": 0.6599993111975683,
+        "metrics/recall(B)": 0.5079230785189335,
+        "metrics/mAP50(B)": 0.5576510372181547,
+        "metrics/mAP50-95(B)": 0.2728881534367676,
+        "fitness": 0.2728881534367676
+      },
+      "ap_by_iou": {
+        "0.50": 0.5576510372181547,
+        "0.55": 0.5118642279661023,
+        "0.60": 0.4634475606002571,
+        "0.65": 0.41140045142421416,
+        "0.70": 0.3422740364624824,
+        "0.75": 0.21900714103438357,
+        "0.80": 0.15870327122180436,
+        "0.85": 0.055632976627427576,
+        "0.90": 0.008067498479515933,
+        "0.95": 0.0008333333333333333
+      },
+      "elapsed_seconds": 3.203212708234787,
+      "framework_speed_ms": {
+        "preprocess": 0.5731080919504166,
+        "inference": 0.7539943717420101,
+        "loss": 0.00022931024432182312,
+        "postprocess": 0.35167190805077553
+      },
+      "peak_cuda_allocated_gib": 0.7753338813781738,
+      "actual_network_shapes": [
+        [
+          576,
+          992
+        ]
+      ],
+      "role": "main_overall_best",
+      "weights": "/root/autodl-tmp/night_project/runs/resolution960_s42_v1/frozen/weights/best.pt",
+      "weights_sha256": "b863b5b3db6bca03322d44fb7371388f271c8c3ca3e8477e6b306ac8746eb0fe",
+      "train_imgsz": 960,
+      "seed": 42
+    },
+    {
+      "model": "staged",
+      "imgsz": 960,
+      "metrics": {
+        "metrics/precision(B)": 0.6253710033908251,
+        "metrics/recall(B)": 0.5142487046632125,
+        "metrics/mAP50(B)": 0.545919174477804,
+        "metrics/mAP50-95(B)": 0.27192737974020986,
+        "fitness": 0.27192737974020986
+      },
+      "ap_by_iou": {
+        "0.50": 0.545919174477804,
+        "0.55": 0.50662026773526,
+        "0.60": 0.4713672098965289,
+        "0.65": 0.40867545959513474,
+        "0.70": 0.33994016932201987,
+        "0.75": 0.23162814639585474,
+        "0.80": 0.14123662740387993,
+        "0.85": 0.05959953100643503,
+        "0.90": 0.013453878235847684,
+        "0.95": 0.0008333333333333333
+      },
+      "elapsed_seconds": 3.2737502194941044,
+      "framework_speed_ms": {
+        "preprocess": 0.5815697610378265,
+        "inference": 0.7357804290950298,
+        "loss": 0.00023912638425827026,
+        "postprocess": 0.35968394577503204
+      },
+      "peak_cuda_allocated_gib": 0.7753405570983887,
+      "actual_network_shapes": [
+        [
+          576,
+          992
+        ]
+      ],
+      "role": "main_overall_best",
+      "weights": "/root/autodl-tmp/night_project/runs/resolution960_s42_v1/staged/weights/best.pt",
+      "weights_sha256": "193ce24a88e99e2144e28f8160bdfcc5e3456903823fac8459f7cb21691bbe41",
+      "train_imgsz": 960,
+      "seed": 42
+    },
+    {
+      "model": "staged_joint_stage_best",
+      "imgsz": 960,
+      "metrics": {
+        "metrics/precision(B)": 0.6253710033908251,
+        "metrics/recall(B)": 0.5142487046632125,
+        "metrics/mAP50(B)": 0.545919174477804,
+        "metrics/mAP50-95(B)": 0.27192737974020986,
+        "fitness": 0.27192737974020986
+      },
+      "ap_by_iou": {
+        "0.50": 0.545919174477804,
+        "0.55": 0.50662026773526,
+        "0.60": 0.4713672098965289,
+        "0.65": 0.40867545959513474,
+        "0.70": 0.33994016932201987,
+        "0.75": 0.23162814639585474,
+        "0.80": 0.14123662740387993,
+        "0.85": 0.05959953100643503,
+        "0.90": 0.013453878235847684,
+        "0.95": 0.0008333333333333333
+      },
+      "elapsed_seconds": 3.244825594127178,
+      "framework_speed_ms": {
+        "preprocess": 0.5688801482319832,
+        "inference": 0.7352985888719559,
+        "loss": 0.00024193152785301208,
+        "postprocess": 0.3576757088303566
+      },
+      "peak_cuda_allocated_gib": 0.7753405570983887,
+      "actual_network_shapes": [
+        [
+          576,
+          992
+        ]
+      ],
+      "role": "supplementary_joint_phase",
+      "weights": "/root/autodl-tmp/night_project/runs/resolution960_s42_v1/staged/weights/best_joint.pt",
+      "weights_sha256": "37e9687052dcb84075688d9312b885fae4058249025b3d9a501b7cf95fc0b293",
+      "train_imgsz": 960,
+      "seed": 42
+    }
+  ],
+  "test_evaluated": false,
+  "source_sha256": {
+    "capture_validator.py": "f46387be604004f48a14d89f6e7ee8f9380297bcbda93c2e9fc992b9f5433cf0",
+    "common.py": "0aa35697683c40c003c103889630fbc9319ba9dafb2561ecced99764b1290bb4",
+    "diagnostic_stats.py": "41e9653715e354fc6282ac4147abc93c55621a83ad65e24d51d8c56a570e400a",
+    "inspect_train.py": "305c2b6b1469587a539e06b5d2665704e62f8f5f3e39f3ac2e753eb428059a21",
+    "lr_ratio_adapter.py": "67673ac82256cf1055607b735dbbf8adf3add54e5f33bf69c82a92fb8c57b9f4",
+    "run_resolution_diagnostic.py": "2d266dbfb7b7ae432d0f7d90de69c29878183f805ebe0d7cabd89f7ee09ef632",
+    "run_train960.py": "2673d3c27fc9888f8b9bdb272b44ff3ec5f8423e6892ae0fdbbdc73df8b53f20",
+    "staged_adapter.py": "8ce076fd8e82f453be65244d5521b3afeb2c65fe2c0ddd911ff91be1a5088a24",
+    "train_trial.py": "78555a7234621a317c1c4f69377ca4501b4d59f7f8f78ee989b2935f789f4136"
+  },
+  "reference_archive": "train960_20260925_060433_003207.zip"
+}

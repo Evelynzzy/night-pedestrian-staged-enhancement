@@ -1,0 +1,13 @@
+A = runs/raw_s0 (Raw, seed 0)
+B = runs/fixed_gate_p2_s0 (Fixed gate + P2, seed 0)
+3929 test images, confidence 0.25, match IoU 0.5
+
+  height     GT  A found  B found  only A  only B
+     all   2882     1311     1342     169     200
+     <32    518       50       59      17      26
+   32-64   1135      441      484      56      99
+  64-128    928      610      608      64      62
+   >=128    301      210      191      32      13
+
+pedestrian-free images with a false detection: A 223, B 252 (of 3076)
+false detections in total: A 834, B 879
