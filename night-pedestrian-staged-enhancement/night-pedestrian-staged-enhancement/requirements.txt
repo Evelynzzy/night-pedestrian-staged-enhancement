@@ -1,6 +1,0 @@
-# Versions recorded for the reported experiments (Linux, Python 3.12, CUDA 12.4).
-torch==2.5.1
-ultralytics==8.4.157
-numpy
-pyyaml
-pillow
